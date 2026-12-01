@@ -24,16 +24,9 @@
     >
       <v-row align="center" class="items px-2 py-1">
         <v-col
-          v-if="pos_profile.posa_allow_sales_order"
-          cols="9"
-          class="pb-2 pr-0"
-        >
-          <Customer></Customer>
-        </v-col>
-        <v-col
-          v-if="!pos_profile.posa_allow_sales_order"
-          cols="12"
+          :cols="pos_profile.posa_allow_sales_order ? 9 : 12"
           class="pb-2"
+          :class="{ 'pr-0': pos_profile.posa_allow_sales_order }"
         >
           <Customer></Customer>
         </v-col>
