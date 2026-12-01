@@ -651,6 +651,7 @@ export default {
     addresses: [],
     sales_persons: [],
     sales_person: "",
+    readonly: false,
     paid_change: 0,
     order_delivery_date: false,
     paid_change_rules: [],

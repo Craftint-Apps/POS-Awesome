@@ -87,6 +87,7 @@ export default {
     new_coupon: null,
     itemsPerPage: 1000,
     singleExpand: true,
+    expanded: [],
     items_headers: [
       { title: __('Coupon'), key: 'coupon_code', align: 'start' },
       { title: __('Type'), key: 'type', align: 'start' },
