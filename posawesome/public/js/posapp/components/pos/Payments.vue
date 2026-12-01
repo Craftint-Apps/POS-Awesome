@@ -792,6 +792,11 @@ export default {
       this.back_to_invoice();
     },
     submit_invoice(print) {
+      if (this.sales_person) {
+        this.invoice_doc.sales_team = [
+          { sales_person: this.sales_person, allocated_percentage: 100 },
+        ];
+      }
       let totalPayedAmount = 0;
       this.invoice_doc.payments.forEach((payment) => {
         payment.amount = flt(payment.amount);
