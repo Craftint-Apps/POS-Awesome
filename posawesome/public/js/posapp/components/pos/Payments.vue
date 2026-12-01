@@ -1,56 +1,56 @@
 <template>
   <div>
     <v-card
-      class="selection mx-auto grey lighten-5 pa-1"
+      class="selection mx-auto bg-grey-lighten-5 pa-1"
       style="max-height: 76vh; height: 76vh"
     >
       <v-progress-linear
         :active="loading"
         :indeterminate="loading"
         absolute
-        top
+        location="top"
         color="info"
       ></v-progress-linear>
       <div class="overflow-y-auto px-2 pt-2" style="max-height: 75vh">
         <v-row v-if="invoice_doc" class="px-1 py-0">
           <v-col cols="7">
             <v-text-field
-              outlined
+              variant="outlined"
               color="primary"
               :label="frappe._('Paid Amount')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(total_payments)"
+              :model-value="formtCurrency(total_payments)"
               readonly
               :prefix="currencySymbol(invoice_doc.currency)"
-              dense
+              density="compact"
             ></v-text-field>
           </v-col>
           <v-col cols="5">
             <v-text-field
-              outlined
+              variant="outlined"
               color="primary"
               :label="frappe._(diff_lable)"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(diff_payment)"
+              :model-value="formtCurrency(diff_payment)"
               readonly
               :prefix="currencySymbol(invoice_doc.currency)"
-              dense
+              density="compact"
             ></v-text-field>
           </v-col>
 
           <v-col cols="7" v-if="diff_payment < 0 && !invoice_doc.is_return">
             <v-text-field
-              outlined
+              variant="outlined"
               color="primary"
               :label="frappe._('Paid Change')"
-              background-color="white"
+              bg-color="white"
               v-model="paid_change"
-              @input="set_paid_change()"
+              @update:model-value="set_paid_change()"
               :prefix="currencySymbol(invoice_doc.currency)"
               :rules="paid_change_rules"
-              dense
+              density="compact"
               readonly
               type="number"
             ></v-text-field>
@@ -58,15 +58,15 @@
 
           <v-col cols="5" v-if="diff_payment < 0 && !invoice_doc.is_return">
             <v-text-field
-              outlined
+              variant="outlined"
               color="primary"
               :label="frappe._('Credit Change')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(credit_change)"
+              :model-value="formtCurrency(credit_change)"
               readonly
               :prefix="currencySymbol(invoice_doc.currency)"
-              dense
+              density="compact"
             ></v-text-field>
           </v-col>
         </v-row>
@@ -80,15 +80,15 @@
           >
             <v-col cols="6" v-if="!is_mpesa_c2b_payment(payment)">
               <v-text-field
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 color="primary"
                 :label="frappe._(payment.mode_of_payment)"
-                background-color="white"
+                bg-color="white"
                 hide-details
-                :value="formtCurrency(payment.amount)"
+                :model-value="formtCurrency(payment.amount)"
                 @change="
-                  setFormatedCurrency(payment, 'amount', null, true, $event)
+                  setFormatedCurrency(payment, 'amount', null, true, $event.target.value)
                 "
                 :rules="[isNumber]"
                 :prefix="currencySymbol(invoice_doc.currency)"
@@ -111,7 +111,7 @@
                 block
                 class=""
                 color="primary"
-                dark
+                
                 @click="set_full_amount(payment.idx)"
                 >{{ payment.mode_of_payment }}</v-btn
               >
@@ -121,7 +121,7 @@
                 block
                 class=""
                 color="success"
-                dark
+                
                 @click="mpesa_c2b_dialg(payment)"
               >
                 {{ __(`Get Payments ${payment.mode_of_payment}`) }}
@@ -140,7 +140,7 @@
                 block
                 class=""
                 color="success"
-                dark
+                
                 :disabled="payment.amount == 0"
                 @click="
                   (phone_dialog = true),
@@ -163,11 +163,11 @@
         >
           <v-col cols="7">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('Redeem Loyalty Points')"
-              background-color="white"
+              bg-color="white"
               hide-details
               v-model="loyalty_amount"
               type="number"
@@ -176,13 +176,13 @@
           </v-col>
           <v-col cols="5">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('You can redeem upto')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtFloat(available_pioints_amount)"
+              :model-value="formtFloat(available_pioints_amount)"
               :prefix="currencySymbol(invoice_doc.currency)"
               disabled
             ></v-text-field>
@@ -200,12 +200,12 @@
         >
           <v-col cols="7">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               disabled
               color="primary"
               :label="frappe._('Redeemed Customer Credit')"
-              background-color="white"
+              bg-color="white"
               hide-details
               v-model="redeemed_customer_credit"
               type="number"
@@ -214,13 +214,13 @@
           </v-col>
           <v-col cols="5">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('You can redeem credit upto')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(available_customer_credit)"
+              :model-value="formtCurrency(available_customer_credit)"
               :prefix="currencySymbol(invoice_doc.currency)"
               disabled
             ></v-text-field>
@@ -231,78 +231,78 @@
         <v-row class="px-1 py-0">
           <v-col cols="6">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('Net Total')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(invoice_doc.net_total)"
+              :model-value="formtCurrency(invoice_doc.net_total)"
               disabled
               :prefix="currencySymbol(invoice_doc.currency)"
             ></v-text-field>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('Tax and Charges')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(invoice_doc.total_taxes_and_charges)"
+              :model-value="formtCurrency(invoice_doc.total_taxes_and_charges)"
               disabled
               :prefix="currencySymbol(invoice_doc.currency)"
             ></v-text-field>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('Total Amount')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(invoice_doc.total)"
+              :model-value="formtCurrency(invoice_doc.total)"
               disabled
               :prefix="currencySymbol(invoice_doc.currency)"
             ></v-text-field>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('Discount Amount')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(invoice_doc.discount_amount)"
+              :model-value="formtCurrency(invoice_doc.discount_amount)"
               disabled
               :prefix="currencySymbol(invoice_doc.currency)"
             ></v-text-field>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('Grand Total')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(invoice_doc.grand_total)"
+              :model-value="formtCurrency(invoice_doc.grand_total)"
               disabled
               :prefix="currencySymbol(invoice_doc.currency)"
             ></v-text-field>
           </v-col>
           <v-col v-if="invoice_doc.rounded_total" cols="6">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('Rounded Total')"
-              background-color="white"
+              bg-color="white"
               hide-details
-              :value="formtCurrency(invoice_doc.rounded_total)"
+              :model-value="formtCurrency(invoice_doc.rounded_total)"
               disabled
               :prefix="currencySymbol(invoice_doc.currency)"
             ></v-text-field>
@@ -311,106 +311,82 @@
             cols="6"
             v-if="pos_profile.posa_allow_sales_order && invoiceType == 'Order'"
           >
-            <v-menu
-              ref="order_delivery_date"
-              v-model="order_delivery_date"
-              :close-on-content-click="false"
-              transition="scale-transition"
-              dense
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <v-text-field
+                  type="date"
+                  :min="frappe.datetime.now_date()"
                   v-model="invoice_doc.posa_delivery_date"
                   :label="frappe._('Delivery Date')"
-                  readonly
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   clearable
                   color="primary"
                   hide-details
-                  v-bind="attrs"
-                  v-on="on"
                 ></v-text-field>
-              </template>
-              <v-date-picker
-                v-model="invoice_doc.posa_delivery_date"
-                no-title
-                scrollable
-                color="primary"
-                :min="frappe.datetime.now_date()"
-                @input="order_delivery_date = false"
-              >
-              </v-date-picker>
-            </v-menu>
           </v-col>
           <v-col cols="12" v-if="invoice_doc.posa_delivery_date">
             <v-autocomplete
-              dense
+              density="compact"
               clearable
               auto-select-first
-              outlined
+              variant="outlined"
               color="primary"
               :label="frappe._('Address')"
               v-model="invoice_doc.shipping_address_name"
               :items="addresses"
-              item-text="address_title"
+              item-title="address_title"
               item-value="name"
-              background-color="white"
+              bg-color="white"
               no-data-text="Address not found"
               hide-details
-              :filter="addressFilter"
-              append-icon="mdi-plus"
-              @click:append="new_address"
+              :custom-filter="(value, query, item) => addressFilter(item.raw, query)"
+              append-inner-icon="mdi-plus"
+              @click:append-inner="new_address"
             >
-              <template v-slot:item="data">
-                <template>
-                  <v-list-item-content>
-                    <v-list-item-title
-                      class="primary--text subtitle-1"
-                      v-html="data.item.address_title"
-                    ></v-list-item-title>
-                    <v-list-item-title
-                      v-html="data.item.address_line1"
-                    ></v-list-item-title>
+              <template v-slot:item="{ props, item: data }">
+                  <v-list-item v-bind="props" :title="undefined">
+                    <template v-slot:title>
+                      <span class="text-primary text-subtitle-1" v-html="data.raw.address_title"></span>
+                    </template>
                     <v-list-item-subtitle
-                      v-if="data.item.custoaddress_line2mer_name"
-                      v-html="data.item.address_line2"
+                      v-html="data.raw.address_line1"
                     ></v-list-item-subtitle>
                     <v-list-item-subtitle
-                      v-if="data.item.city"
-                      v-html="data.item.city"
+                      v-if="data.raw.custoaddress_line2mer_name"
+                      v-html="data.raw.address_line2"
                     ></v-list-item-subtitle>
                     <v-list-item-subtitle
-                      v-if="data.item.state"
-                      v-html="data.item.state"
+                      v-if="data.raw.city"
+                      v-html="data.raw.city"
                     ></v-list-item-subtitle>
                     <v-list-item-subtitle
-                      v-if="data.item.country"
-                      v-html="data.item.mobile_no"
+                      v-if="data.raw.state"
+                      v-html="data.raw.state"
                     ></v-list-item-subtitle>
                     <v-list-item-subtitle
-                      v-if="data.item.address_type"
-                      v-html="data.item.address_type"
+                      v-if="data.raw.country"
+                      v-html="data.raw.mobile_no"
                     ></v-list-item-subtitle>
-                  </v-list-item-content>
-                </template>
+                    <v-list-item-subtitle
+                      v-if="data.raw.address_type"
+                      v-html="data.raw.address_type"
+                    ></v-list-item-subtitle>
+                  </v-list-item>
               </template>
             </v-autocomplete>
           </v-col>
           <v-col cols="12" v-if="pos_profile.posa_display_additional_notes">
             <v-textarea
               class="pa-0"
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
               clearable
               color="primary"
               auto-grow
               rows="2"
               :label="frappe._('Additional Notes')"
               v-model="invoice_doc.posa_notes"
-              :value="invoice_doc.posa_notes"
             ></v-textarea>
           </v-col>
         </v-row>
@@ -422,43 +398,24 @@
               <v-text-field
                 v-model="invoice_doc.po_no"
                 :label="frappe._('Purchase Order')"
-                outlined
-                dense
-                background-color="white"
+                variant="outlined"
+                density="compact"
+                bg-color="white"
                 clearable
                 color="primary"
                 hide-details
               ></v-text-field>
             </v-col>
             <v-col cols="6">
-              <v-menu
-                ref="po_date_menu"
-                v-model="po_date_menu"
-                :close-on-content-click="false"
-                transition="scale-transition"
-              >
-                <template v-slot:activator="{ on, attrs }">
-                  <v-text-field
+              <v-text-field
+                    type="date"
                     v-model="invoice_doc.po_date"
                     :label="frappe._('Purchase Order Date')"
-                    readonly
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     hide-details
-                    v-bind="attrs"
-                    v-on="on"
                     color="primary"
                   ></v-text-field>
-                </template>
-                <v-date-picker
-                  v-model="invoice_doc.po_date"
-                  no-title
-                  scrollable
-                  color="primary"
-                  @input="po_date_menu = false"
-                >
-                </v-date-picker>
-              </v-menu>
             </v-col>
           </v-row>
         </div>
@@ -502,35 +459,16 @@
             ></v-switch>
           </v-col>
           <v-col cols="6" v-if="is_credit_sale">
-            <v-menu
-              ref="date_menu"
-              v-model="date_menu"
-              :close-on-content-click="false"
-              transition="scale-transition"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <v-text-field
+                  type="date"
+                  :min="frappe.datetime.now_date()"
                   v-model="invoice_doc.due_date"
                   :label="frappe._('Due Date')"
-                  readonly
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   hide-details
-                  v-bind="attrs"
-                  v-on="on"
                   color="primary"
                 ></v-text-field>
-              </template>
-              <v-date-picker
-                v-model="invoice_doc.due_date"
-                no-title
-                scrollable
-                color="primary"
-                :min="frappe.datetime.now_date()"
-                @input="date_menu = false"
-              >
-              </v-date-picker>
-            </v-menu>
           </v-col>
           <v-col
             cols="6"
@@ -541,7 +479,7 @@
               flat
               :label="frappe._('Use Customer Credit')"
               class="my-0 py-0"
-              @change="get_available_credit($event)"
+              @update:model-value="get_available_credit($event)"
             ></v-switch>
           </v-col>
         </v-row>
@@ -559,24 +497,24 @@
             </v-col>
             <v-col cols="4">
               <v-text-field
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 color="primary"
                 :label="frappe._('Available Credit')"
-                background-color="white"
+                bg-color="white"
                 hide-details
-                :value="formtCurrency(row.total_credit)"
+                :model-value="formtCurrency(row.total_credit)"
                 disabled
                 :prefix="currencySymbol(invoice_doc.currency)"
               ></v-text-field>
             </v-col>
             <v-col cols="4">
               <v-text-field
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 color="primary"
                 :label="frappe._('Redeem Credit')"
-                background-color="white"
+                bg-color="white"
                 hide-details
                 type="number"
                 v-model="row.credit_to_redeem"
@@ -589,35 +527,32 @@
         <v-row class="pb-0 mb-2" align="start">
           <v-col cols="12">
             <v-autocomplete
-              dense
+              density="compact"
               clearable
               auto-select-first
-              outlined
+              variant="outlined"
               color="primary"
               :label="frappe._('Sales Person')"
               v-model="sales_person"
               :items="sales_persons"
-              item-text="sales_person_name"
+              item-title="sales_person_name"
               item-value="name"
-              background-color="white"
+              bg-color="white"
               :no-data-text="__('Sales Person not found')"
               hide-details
-              :filter="salesPersonFilter"
+              :custom-filter="(value, query, item) => salesPersonFilter(item.raw, query)"
               :disabled="readonly"
             >
-              <template v-slot:item="data">
-                <template>
-                  <v-list-item-content>
-                    <v-list-item-title
-                      class="primary--text subtitle-1"
-                      v-html="data.item.sales_person_name"
-                    ></v-list-item-title>
+              <template v-slot:item="{ props, item: data }">
+                  <v-list-item v-bind="props" :title="undefined">
+                    <template v-slot:title>
+                      <span class="text-primary text-subtitle-1" v-html="data.raw.sales_person_name"></span>
+                    </template>
                     <v-list-item-subtitle
-                      v-if="data.item.sales_person_name != data.item.name"
-                      v-html="`ID: ${data.item.name}`"
+                      v-if="data.raw.sales_person_name != data.raw.name"
+                      v-html="`ID: ${data.raw.name}`"
                     ></v-list-item-subtitle>
-                  </v-list-item-content>
-                </template>
+                  </v-list-item>
               </template>
             </v-autocomplete>
           </v-col>
@@ -630,9 +565,9 @@
         <v-col cols="6">
           <v-btn
             block
-            large
+            size="large"
             color="primary"
-            dark
+            
             @click="submit"
             :disabled="vaildatPayment"
             >{{ __("Submit") }}</v-btn
@@ -641,9 +576,9 @@
         <v-col cols="6" class="pl-1">
           <v-btn
             block
-            large
+            size="large"
             color="success"
-            dark
+            
             @click="submit(undefined, false, true)"
             :disabled="vaildatPayment"
             >{{ __("Submit & Print") }}</v-btn
@@ -653,9 +588,9 @@
           <v-btn
             block
             class="mt-2 pa-1"
-            large
+            size="large"
             color="error"
-            dark
+            
             @click="back_to_invoice"
             >{{ __("Cancel Payment") }}</v-btn
           >
@@ -666,18 +601,18 @@
       <v-dialog v-model="phone_dialog" max-width="400px">
         <v-card>
           <v-card-title>
-            <span class="headline primary--text">{{
+            <span class="text-h5 text-primary">{{
               __("Confirm Mobile Number")
             }}</span>
           </v-card-title>
           <v-card-text class="pa-0">
             <v-container>
               <v-text-field
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 color="primary"
                 :label="frappe._('Mobile Number')"
-                background-color="white"
+                bg-color="white"
                 hide-details
                 v-model="invoice_doc.contact_mobile"
                 type="number"
@@ -686,10 +621,10 @@
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="error" dark @click="phone_dialog = false">{{
+            <v-btn color="error"  @click="phone_dialog = false">{{
               __("Close")
             }}</v-btn>
-            <v-btn color="primary" dark @click="request_payment">{{
+            <v-btn color="primary"  @click="request_payment">{{
               __("Request")
             }}</v-btn>
           </v-card-actions>
@@ -1342,6 +1277,7 @@ export default {
     this.$nextTick(function () {
       evntBus.$on("send_invoice_doc_payment", (invoice_doc) => {
         this.invoice_doc = invoice_doc;
+        invoice_doc = this.invoice_doc;
         const default_payment = this.invoice_doc.payments.find(
           (payment) => payment.default == 1
         );
@@ -1401,7 +1337,7 @@ export default {
   created() {
     document.addEventListener("keydown", this.shortPay.bind(this));
   },
-  beforeDestroy() {
+  beforeUnmount() {
     evntBus.$off("send_invoice_doc_payment");
     evntBus.$off("register_pos_profile");
     evntBus.$off("add_the_new_address");
@@ -1413,7 +1349,7 @@ export default {
     evntBus.$off("set_mpesa_payment");
   },
 
-  destroyed() {
+  unmounted() {
     document.removeEventListener("keydown", this.shortPay);
   },
 

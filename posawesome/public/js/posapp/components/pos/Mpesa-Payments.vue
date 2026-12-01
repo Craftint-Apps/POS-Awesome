@@ -3,44 +3,44 @@
     <v-dialog v-model="dialog" max-width="800px" min-width="800px">
       <v-card>
         <v-card-title>
-          <span class="headline primary--text">{{ __('Select Payment') }}</span>
+          <span class="text-h5 text-primary">{{ __('Select Payment') }}</span>
         </v-card-title>
         <v-container>
           <v-row class="mb-4">
             <v-text-field
               color="primary"
               :label="frappe._('Full Name')"
-              background-color="white"
+              bg-color="white"
               hide-details
               v-model="full_name"
-              dense
+              density="compact"
               clearable
               class="mx-4"
             ></v-text-field>
             <v-text-field
               color="primary"
               :label="frappe._('Mobile No')"
-              background-color="white"
+              bg-color="white"
               hide-details
               v-model="mobile_no"
-              dense
+              density="compact"
               clearable
               class="mx-4"
             ></v-text-field>
-            <v-btn text class="ml-2" color="primary" dark @click="search">{{
+            <v-btn variant="text" class="ml-2" color="primary"  @click="search">{{
               __('Search')
             }}</v-btn>
           </v-row>
           <v-row>
             <v-col cols="12" class="pa-1" v-if="dialog_data">
-              <template>
                 <v-data-table
                   :headers="headers"
                   :items="dialog_data"
-                  item-key="name"
+                  item-value="name"
                   class="elevation-1"
-                  :single-select="singleSelect"
+                  select-strategy="single"
                   show-select
+                  return-object
                   v-model="selected"
                 >
                   <template v-slot:item.amount="{ item }">{{
@@ -50,17 +50,16 @@
                     item.posting_date.slice(0, 16)
                   }}</template>
                 </v-data-table>
-              </template>
             </v-col>
           </v-row>
         </v-container>
         <v-card-actions class="mt-4">
           <v-spacer></v-spacer>
-          <v-btn color="error mx-2" dark @click="close_dialog">Close</v-btn>
+          <v-btn color="error mx-2"  @click="close_dialog">Close</v-btn>
           <v-btn
             v-if="selected.length"
             color="success"
-            dark
+            
             @click="submit_dialog"
             >{{ __('Submit') }}</v-btn
           >
@@ -85,28 +84,28 @@ export default {
     mobile_no: '',
     headers: [
       {
-        text: __('Full Name'),
-        value: 'full_name',
+        title: __('Full Name'),
+        key: 'full_name',
         align: 'start',
         sortable: true,
       },
       {
-        text: __('Mobile No'),
-        value: 'mobile_no',
+        title: __('Mobile No'),
+        key: 'mobile_no',
         align: 'start',
         sortable: true,
       },
       {
-        text: __('Amount'),
-        value: 'amount',
+        title: __('Amount'),
+        key: 'amount',
         align: 'start',
         sortable: true,
       },
       {
-        text: __('Date'),
+        title: __('Date'),
         align: 'start',
         sortable: true,
-        value: 'posting_date',
+        key: 'posting_date',
       },
     ],
   }),
@@ -175,7 +174,7 @@ export default {
       this.selected = [];
     });
   },
-  beforeDestroy() {
+  beforeUnmount() {
     evntBus.$off('open_mpesa_payments');
   },
 };

@@ -1,12 +1,12 @@
 <template>
   <v-row justify="center">
     <v-dialog v-model="draftsDialog" max-width="900px">
-      <!-- <template v-slot:activator="{ on, attrs }">
-        <v-btn color="primary" dark v-bind="attrs" v-on="on">Open Dialog</v-btn>
+      <!-- <template v-slot:activator="{ props }">
+        <v-btn color="primary"  v-bind="props">Open Dialog</v-btn>
       </template>-->
       <v-card>
         <v-card-title>
-          <span class="headline primary--text">{{
+          <span class="text-h5 text-primary">{{
             __('Select Hold Invoice')
           }}</span>
         </v-card-title>
@@ -14,14 +14,14 @@
           <v-container>
             <v-row no-gutters>
               <v-col cols="12" class="pa-1">
-                <template>
                   <v-data-table
                     :headers="headers"
                     :items="dialog_data"
-                    item-key="name"
+                    item-value="name"
                     class="elevation-1"
-                    :single-select="singleSelect"
+                    select-strategy="single"
                     show-select
+                    return-object
                     v-model="selected"
                   >
                     <template v-slot:item.posting_time="{ item }">
@@ -32,15 +32,14 @@
                       {{ formtCurrency(item.grand_total) }}
                     </template>
                   </v-data-table>
-                </template>
               </v-col>
             </v-row>
           </v-container>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="error" dark @click="close_dialog">Close</v-btn>
-          <v-btn color="success" dark @click="submit_dialog">Select</v-btn>
+          <v-btn color="error"  @click="close_dialog">Close</v-btn>
+          <v-btn color="success"  @click="submit_dialog">Select</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -60,32 +59,32 @@ export default {
     dialog_data: {},
     headers: [
       {
-        text: __('Customer'),
-        value: 'customer_name',
+        title: __('Customer'),
+        key: 'customer_name',
         align: 'start',
         sortable: true,
       },
       {
-        text: __('Date'),
+        title: __('Date'),
         align: 'start',
         sortable: true,
-        value: 'posting_date',
+        key: 'posting_date',
       },
       {
-        text: __('Time'),
+        title: __('Time'),
         align: 'start',
         sortable: true,
-        value: 'posting_time',
+        key: 'posting_time',
       },
       {
-        text: __('Invoice'),
-        value: 'name',
+        title: __('Invoice'),
+        key: 'name',
         align: 'start',
         sortable: true,
       },
       {
-        text: __('Amount'),
-        value: 'grand_total',
+        title: __('Amount'),
+        key: 'grand_total',
         align: 'end',
         sortable: false,
       },

@@ -3,23 +3,23 @@
     <v-dialog v-model="varaintsDialog" max-width="600px">
       <v-card min-height="500px">
         <v-card-title>
-          <span class="headline primary--text">Select Item</span>
+          <span class="text-h5 text-primary">Select Item</span>
           <v-spacer></v-spacer>
-          <v-btn color="error" dark @click="close_dialog">Close</v-btn>
+          <v-btn color="error"  @click="close_dialog">Close</v-btn>
         </v-card-title>
         <v-card-text class="pa-0">
           <v-container v-if="parentItem">
             <div v-for="attr in parentItem.attributes" :key="attr.attribute">
               <v-chip-group
                 v-model="filters[attr.attribute]"
-                active-class="green--text text--accent-4"
+                selected-class="text-green"
                 column
               >
                 <v-chip
                   v-for="value in attr.values"
                   :key="value.abbr"
                   :value="value.attribute_value"
-                  outlined
+                  variant="outlined"
                   label
                   @click="updateFiltredItems"
                 >
@@ -46,17 +46,14 @@
                         item.image ||
                         '/assets/posawesome/js/posapp/components/pos/placeholder-image.png'
                       "
-                      class="white--text align-end"
+                      class="text-white align-end"
                       gradient="to bottom, rgba(0,0,0,.2), rgba(0,0,0,.7)"
                       height="100px"
                     >
-                      <v-card-text
-                        v-text="item.item_name"
-                        class="text-subtitle-2 px-1 pb-2"
-                      ></v-card-text>
+                      <v-card-text class="text-subtitle-2 px-1 pb-2">{{ item.item_name }}</v-card-text>
                     </v-img>
-                    <v-card-text class="text--primary pa-1">
-                      <div class="text-caption primary--text accent-3">
+                    <v-card-text class="text-high-emphasis pa-1">
+                      <div class="text-caption text-primary">
                         {{ item.rate || 0 }} {{ item.currency || '' }}
                       </div>
                     </v-card-text>

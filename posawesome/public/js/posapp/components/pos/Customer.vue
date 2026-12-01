@@ -1,55 +1,55 @@
 <template>
   <div>
     <v-autocomplete
-      dense
+      density="compact"
       clearable
       auto-select-first
-      outlined
+      variant="outlined"
       color="primary"
       :label="frappe._('Customer')"
       v-model="customer"
       :items="customers"
-      item-text="customer_name"
+      item-title="customer_name"
       item-value="name"
-      background-color="white"
+      bg-color="white"
       :no-data-text="__('Customer not found')"
       hide-details
-      :filter="customFilter"
+      :custom-filter="(value, query, item) => customFilter(item.raw, query)"
       :disabled="readonly"
-      append-icon="mdi-plus"
-      @click:append="new_customer"
+      append-inner-icon="mdi-plus"
+      @click:append-inner="new_customer"
       prepend-inner-icon="mdi-account-edit"
       @click:prepend-inner="edit_customer"
     >
-      <template v-slot:item="data">
-        <template>
-          <v-list-item-content>
-            <v-list-item-title
-              class="primary--text subtitle-1"
-              v-html="data.item.customer_name"
-            ></v-list-item-title>
+      <template v-slot:item="{ props, item: data }">
+          <v-list-item v-bind="props" :title="undefined">
+            <template v-slot:title>
+              <span
+                class="text-primary text-subtitle-1"
+                v-html="data.raw.customer_name"
+              ></span>
+            </template>
             <v-list-item-subtitle
-              v-if="data.item.customer_name != data.item.name"
-              v-html="`ID: ${data.item.name}`"
+              v-if="data.raw.customer_name != data.raw.name"
+              v-html="`ID: ${data.raw.name}`"
             ></v-list-item-subtitle>
             <v-list-item-subtitle
-              v-if="data.item.tax_id"
-              v-html="`TAX ID: ${data.item.tax_id}`"
+              v-if="data.raw.tax_id"
+              v-html="`TAX ID: ${data.raw.tax_id}`"
             ></v-list-item-subtitle>
             <v-list-item-subtitle
-              v-if="data.item.email_id"
-              v-html="`Email: ${data.item.email_id}`"
+              v-if="data.raw.email_id"
+              v-html="`Email: ${data.raw.email_id}`"
             ></v-list-item-subtitle>
             <v-list-item-subtitle
-              v-if="data.item.mobile_no"
-              v-html="`Mobile No: ${data.item.mobile_no}`"
+              v-if="data.raw.mobile_no"
+              v-html="`Mobile No: ${data.raw.mobile_no}`"
             ></v-list-item-subtitle>
             <v-list-item-subtitle
-              v-if="data.item.primary_address"
-              v-html="`Primary Address: ${data.item.primary_address}`"
+              v-if="data.raw.primary_address"
+              v-html="`Primary Address: ${data.raw.primary_address}`"
             ></v-list-item-subtitle>
-          </v-list-item-content>
-        </template>
+          </v-list-item>
       </template>
     </v-autocomplete>
     <div class="mb-8">

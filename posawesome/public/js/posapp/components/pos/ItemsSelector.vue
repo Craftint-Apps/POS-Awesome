@@ -1,27 +1,27 @@
 <template>
   <div>
     <v-card
-      class="selection mx-auto grey lighten-5 mt-3"
+      class="selection mx-auto bg-grey-lighten-5 mt-3"
       style="max-height: 75vh; height: 75vh"
     >
       <v-progress-linear
         :active="loading"
         :indeterminate="loading"
         absolute
-        top
+        location="top"
         color="info"
       ></v-progress-linear>
       <v-row class="items px-2 py-1">
         <v-col class="pb-0 mb-2">
           <v-text-field
-            dense
+            density="compact"
             clearable
             autofocus
-            outlined
+            variant="outlined"
             color="primary"
             :label="frappe._('Search Items')"
             hint="Search by item code, serial number, batch no or barcode"
-            background-color="white"
+            bg-color="white"
             hide-details
             v-model="debounce_search"
             @keydown.esc="esc_event"
@@ -31,11 +31,11 @@
         </v-col>
         <v-col cols="3" class="pb-0 mb-2" v-if="pos_profile.posa_input_qty">
           <v-text-field
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             color="primary"
             :label="frappe._('QTY')"
-            background-color="white"
+            bg-color="white"
             hide-details
             v-model.number="qty"
             type="number"
@@ -49,7 +49,7 @@
             color="accent"
             value="true"
             label="NLine"
-            dense
+            density="compact"
             hide-details
           ></v-checkbox>
         </v-col>
@@ -72,21 +72,18 @@
                       item.image ||
                       '/assets/posawesome/js/posapp/components/pos/placeholder-image.png'
                     "
-                    class="white--text align-end"
+                    class="text-white align-end"
                     gradient="to bottom, rgba(0,0,0,0), rgba(0,0,0,0.4)"
                     height="100px"
                   >
-                    <v-card-text
-                      v-text="item.item_name"
-                      class="text-caption px-1 pb-0"
-                    ></v-card-text>
+                    <v-card-text class="text-caption px-1 pb-0">{{ item.item_name }}</v-card-text>
                   </v-img>
-                  <v-card-text class="text--primary pa-1">
-                    <div class="text-caption primary--text">
+                  <v-card-text class="text-high-emphasis pa-1">
+                    <div class="text-caption text-primary">
                       {{ currencySymbol(item.currency) || "" }}
                       {{ formtCurrency(item.rate) || 0 }}
                     </div>
-                    <div class="text-caption golden--text">
+                    <div class="text-caption text-golden">
                       {{ formtFloat(item.actual_qty) || 0 }}
                       {{ item.stock_uom || "" }}
                     </div>
@@ -97,66 +94,63 @@
           </div>
           <div fluid class="items" v-if="items_view == 'list'">
             <div class="my-0 py-0 overflow-y-auto" style="max-height: 65vh">
-              <template>
                 <v-data-table
                   :headers="getItmesHeaders()"
                   :items="filtred_items"
-                  item-key="item_code"
+                  item-value="item_code"
                   class="elevation-1"
                   :items-per-page="itemsPerPage"
                   hide-default-footer
-                  @click:row="add_item"
+                  @click:row="(event, { item }) => add_item(item)"
                 >
                   <template v-slot:item.rate="{ item }">
-                    <span class="primary--text"
+                    <span class="text-primary"
                       >{{ currencySymbol(item.currency) }}
                       {{ formtCurrency(item.rate) }}</span
                     >
                   </template>
                   <template v-slot:item.actual_qty="{ item }">
-                    <span class="golden--text">{{
+                    <span class="text-golden">{{
                       formtFloat(item.actual_qty)
                     }}</span>
                   </template>
                 </v-data-table>
-              </template>
             </div>
           </div>
         </v-col>
       </v-row>
     </v-card>
-    <v-card class="cards mb-0 mt-3 pa-2 grey lighten-5">
+    <v-card class="cards mb-0 mt-3 pa-2 bg-grey-lighten-5">
       <v-row no-gutters align="center" justify="center">
         <v-col cols="12">
           <v-select
             :items="items_group"
             :label="frappe._('Items Group')"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
             v-model="item_group"
-            v-on:change="search_onchange"
+            @update:model-value="search_onchange"
           ></v-select>
         </v-col>
         <v-col cols="3" class="mt-1">
           <v-btn-toggle
             v-model="items_view"
             color="primary"
-            group
-            dense
+            density="compact"
             rounded
           >
-            <v-btn small value="list">{{ __("List") }}</v-btn>
-            <v-btn small value="card">{{ __("Card") }}</v-btn>
+            <v-btn size="small" value="list">{{ __("List") }}</v-btn>
+            <v-btn size="small" value="card">{{ __("Card") }}</v-btn>
           </v-btn-toggle>
         </v-col>
         <v-col cols="4" class="mt-2">
-          <v-btn small block color="primary" text @click="show_coupons"
+          <v-btn size="small" block color="primary" variant="text" @click="show_coupons"
             >{{ couponsCount }} {{ __("Coupons") }}</v-btn
           >
         </v-col>
         <v-col cols="5" class="mt-2">
-          <v-btn small block color="primary" text @click="show_offers"
+          <v-btn size="small" block color="primary" variant="text" @click="show_offers"
             >{{ offersCount }} {{ __("Offers") }} : {{ appliedOffersCount }}
             {{ __("Applied") }}</v-btn
           >
@@ -306,20 +300,20 @@ export default {
     getItmesHeaders() {
       const items_headers = [
         {
-          text: __("Name"),
+          title: __("Name"),
           align: "start",
           sortable: true,
-          value: "item_name",
+          key: "item_name",
         },
         {
-          text: __("Code"),
+          title: __("Code"),
           align: "start",
           sortable: true,
-          value: "item_code",
+          key: "item_code",
         },
-        { text: __("Rate"), value: "rate", align: "start" },
-        { text: __("Available QTY"), value: "actual_qty", align: "start" },
-        { text: __("UOM"), value: "stock_uom", align: "start" },
+        { title: __("Rate"), key: "rate", align: "start" },
+        { title: __("Available QTY"), key: "actual_qty", align: "start" },
+        { title: __("UOM"), key: "stock_uom", align: "start" },
       ];
       if (!this.pos_profile.posa_display_item_code) {
         items_headers.splice(1, 1);

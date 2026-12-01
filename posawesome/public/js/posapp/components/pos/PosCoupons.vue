@@ -1,21 +1,21 @@
 <template>
   <div>
     <v-card
-      class="selection mx-auto grey lighten-5"
+      class="selection mx-auto bg-grey-lighten-5"
       style="max-height: 80vh; height: 80vh"
     >
       <v-card-title>
         <v-row no-gutters align="center" justify="center">
           <v-col cols="6">
-            <span class="text-h6 primary--text">{{ __('Coupons') }}</span>
+            <span class="text-h6 text-primary">{{ __('Coupons') }}</span>
           </v-col>
           <v-col cols="4">
             <v-text-field
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               color="primary"
               :label="frappe._('Coupon')"
-              background-color="white"
+              bg-color="white"
               hide-details
               v-model="new_coupon"
               class="mr-4"
@@ -25,7 +25,7 @@
             <v-btn
               class="pa-1"
               color="success"
-              dark
+              
               @click="add_coupon(new_coupon)"
               >{{ __('add') }}</v-btn
             >
@@ -33,25 +33,24 @@
         </v-row>
       </v-card-title>
       <div class="my-0 py-0 overflow-y-auto" style="max-height: 75vh">
-        <template @mouseover="style = 'cursor: pointer'">
           <v-data-table
             :headers="items_headers"
             :items="posa_coupons"
-            :single-expand="singleExpand"
-            :expanded.sync="expanded"
-            item-key="coupon"
+            :expanded="expanded"
+            @update:expanded="(v) => (expanded = singleExpand ? v.slice(-1) : v)"
+            item-value="coupon"
             class="elevation-1"
             :items-per-page="itemsPerPage"
             hide-default-footer
           >
             <template v-slot:item.applied="{ item }">
-              <v-simple-checkbox
+              <v-checkbox-btn
                 v-model="item.applied"
                 disabled
-              ></v-simple-checkbox>
+                density="compact"
+              ></v-checkbox-btn>
             </template>
           </v-data-table>
-        </template>
       </div>
     </v-card>
 
@@ -65,9 +64,9 @@
           <v-btn
             block
             class="pa-1"
-            large
+            size="large"
             color="warning"
-            dark
+            
             @click="back_to_invoice"
             >{{ __('Back') }}</v-btn
           >
@@ -89,10 +88,10 @@ export default {
     itemsPerPage: 1000,
     singleExpand: true,
     items_headers: [
-      { text: __('Coupon'), value: 'coupon_code', align: 'start' },
-      { text: __('Type'), value: 'type', align: 'start' },
-      { text: __('Offer'), value: 'pos_offer', align: 'start' },
-      { text: __('Applied'), value: 'applied', align: 'start' },
+      { title: __('Coupon'), key: 'coupon_code', align: 'start' },
+      { title: __('Type'), key: 'type', align: 'start' },
+      { title: __('Offer'), key: 'pos_offer', align: 'start' },
+      { title: __('Applied'), key: 'applied', align: 'start' },
     ],
   }),
 

@@ -1,12 +1,12 @@
 <template>
   <v-row justify="center">
     <v-dialog v-model="isOpen" persistent max-width="600px">
-      <!-- <template v-slot:activator="{ on, attrs }">
-        <v-btn color="primary" dark v-bind="attrs" v-on="on">Open Dialog</v-btn>
+      <!-- <template v-slot:activator="{ props }">
+        <v-btn color="primary"  v-bind="props">Open Dialog</v-btn>
       </template>-->
       <v-card>
         <v-card-title>
-          <span class="headline primary--text">{{
+          <span class="text-h5 text-primary">{{
             __('Create POS Opening Shift')
           }}</span>
         </v-card-title>
@@ -30,44 +30,39 @@
                 ></v-autocomplete>
               </v-col>
               <v-col cols="12">
-                <template>
                   <v-data-table
                     :headers="payments_methods_headers"
                     :items="payments_methods"
-                    item-key="mode_of_payment"
+                    item-value="mode_of_payment"
                     class="elevation-1"
                     :items-per-page="itemsPerPage"
                     hide-default-footer
                   >
                     <template v-slot:item.amount="props">
-                      <v-edit-dialog :return-value.sync="props.item.amount">
-                        {{ currencySymbol(props.item.currency) }}
-                        {{ formtCurrency(props.item.amount) }}
-                        <template v-slot:input>
-                          <v-text-field
-                            v-model="props.item.amount"
-                            :rules="[max25chars]"
-                            :label="frappe._('Edit')"
-                            single-line
-                            counter
-                            type="number"
-                          ></v-text-field>
-                        </template>
-                      </v-edit-dialog>
+                      <v-text-field
+                        v-model="props.item.amount"
+                        :rules="[max25chars]"
+                        :prefix="currencySymbol(props.item.currency)"
+                        type="number"
+                        density="compact"
+                        variant="underlined"
+                        single-line
+                        hide-details="auto"
+                        style="min-width: 120px"
+                      ></v-text-field>
                     </template>
                   </v-data-table>
-                </template>
               </v-col>
             </v-row>
           </v-container>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="error" dark @click="go_desk">Cancel</v-btn>
+          <v-btn color="error"  @click="go_desk">Cancel</v-btn>
           <v-btn
             color="success"
             :disabled="is_loading"
-            dark
+            
             @click="submit_dialog"
             >Submit</v-btn
           >
@@ -97,20 +92,20 @@ export default {
       payments_methods: [],
       payments_methods_headers: [
         {
-          text: __('Mode of Payment'),
+          title: __('Mode of Payment'),
           align: 'start',
           sortable: false,
-          value: 'mode_of_payment',
+          key: 'mode_of_payment',
         },
         {
-          text: __('Opening Amount'),
-          value: 'amount',
+          title: __('Opening Amount'),
+          key: 'amount',
           align: 'center',
           sortable: false,
         },
       ],
       itemsPerPage: 100,
-      max25chars: (v) => v.length <= 12 || 'Input too long!', // TODO : should validate as number
+      max25chars: (v) => String(v ?? '').length <= 12 || 'Input too long!', // TODO : should validate as number
       pagination: {},
       snack: false, // TODO : need to remove
       snackColor: '', // TODO : need to remove
@@ -182,7 +177,7 @@ export default {
             evntBus.$emit('register_pos_data', r.message);
             evntBus.$emit('set_company', r.message.company);
             vm.close_opening_dialog();
-            is_loading = false;
+            vm.is_loading = false;
           }
         });
     },

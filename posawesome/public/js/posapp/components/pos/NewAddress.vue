@@ -3,7 +3,7 @@
     <v-dialog v-model="addressDialog" max-width="600px">
       <v-card>
         <v-card-title>
-          <span class="headline primary--text">{{
+          <span class="text-h5 text-primary">{{
             __('Add New Address')
           }}</span>
         </v-card-title>
@@ -12,30 +12,30 @@
             <v-row>
               <v-col cols="12">
                 <v-text-field
-                  dense
+                  density="compact"
                   color="primary"
                   :label="frappe._('Address Name')"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="address.name"
                 ></v-text-field>
               </v-col>
               <v-col cols="12">
                 <v-text-field
-                  dense
+                  density="compact"
                   color="primary"
                   :label="frappe._('Address Line 1')"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="address.address_line1"
                 ></v-text-field>
               </v-col>
               <v-col cols="12">
                 <v-text-field
-                  dense
+                  density="compact"
                   color="primary"
                   :label="frappe._('Address Line 2')"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="address.address_line2"
                 ></v-text-field>
@@ -43,9 +43,9 @@
               <v-col cols="6">
                 <v-text-field
                   label="City"
-                  dense
+                  density="compact"
                   color="primary"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="address.city"
                 ></v-text-field>
@@ -53,8 +53,8 @@
               <v-col cols="6">
                 <v-text-field
                   label="State"
-                  dense
-                  background-color="white"
+                  density="compact"
+                  bg-color="white"
                   hide-details
                   v-model="address.state"
                 ></v-text-field>
@@ -64,10 +64,10 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="error" dark @click="close_dialog">{{
+          <v-btn color="error"  @click="close_dialog">{{
             __('Close')
           }}</v-btn>
-          <v-btn color="success" dark @click="submit_dialog">{{
+          <v-btn color="success"  @click="submit_dialog">{{
             __('Submit')
           }}</v-btn>
         </v-card-actions>

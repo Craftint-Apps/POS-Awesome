@@ -3,7 +3,7 @@
     <v-dialog v-model="closingDialog" max-width="900px">
       <v-card>
         <v-card-title>
-          <span class="headline primary--text">{{
+          <span class="text-h5 text-primary">{{
             __('Closing POS Shift')
           }}</span>
         </v-card-title>
@@ -11,32 +11,26 @@
           <v-container>
             <v-row>
               <v-col cols="12" class="pa-1">
-                <template>
                   <v-data-table
                     :headers="headers"
                     :items="dialog_data.payment_reconciliation"
-                    item-key="mode_of_payment"
+                    item-value="mode_of_payment"
                     class="elevation-1"
                     :items-per-page="itemsPerPage"
                     hide-default-footer
                   >
                     <template v-slot:item.closing_amount="props">
-                      <v-edit-dialog
-                        :return-value.sync="props.item.closing_amount"
-                      >
-                        {{ currencySymbol(pos_profile.currency) }}
-                        {{ formtCurrency(props.item.closing_amount) }}
-                        <template v-slot:input>
-                          <v-text-field
-                            v-model="props.item.closing_amount"
-                            :rules="[max25chars]"
-                            :label="frappe._('Edit')"
-                            single-line
-                            counter
-                            type="number"
-                          ></v-text-field>
-                        </template>
-                      </v-edit-dialog>
+                      <v-text-field
+                        v-model="props.item.closing_amount"
+                        :rules="[max25chars]"
+                        :prefix="currencySymbol(pos_profile.currency)"
+                        type="number"
+                        density="compact"
+                        variant="underlined"
+                        single-line
+                        hide-details="auto"
+                        style="min-width: 120px"
+                      ></v-text-field>
                     </template>
                     <template v-slot:item.difference="{ item }">
                       {{ currencySymbol(pos_profile.currency) }}
@@ -55,17 +49,16 @@
                       {{ formtCurrency(item.expected_amount) }}</template
                     >
                   </v-data-table>
-                </template>
               </v-col>
             </v-row>
           </v-container>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="error" dark @click="close_dialog">{{
+          <v-btn color="error"  @click="close_dialog">{{
             __('Close')
           }}</v-btn>
-          <v-btn color="success" dark @click="submit_dialog">{{
+          <v-btn color="success"  @click="submit_dialog">{{
             __('Submit')
           }}</v-btn>
         </v-card-actions>
@@ -86,25 +79,25 @@ export default {
     pos_profile: '',
     headers: [
       {
-        text: __('Mode of Payment'),
-        value: 'mode_of_payment',
+        title: __('Mode of Payment'),
+        key: 'mode_of_payment',
         align: 'start',
         sortable: true,
       },
       {
-        text: __('Opening Amount'),
+        title: __('Opening Amount'),
         align: 'end',
         sortable: true,
-        value: 'opening_amount',
+        key: 'opening_amount',
       },
       {
-        text: __('Closing Amount'),
-        value: 'closing_amount',
+        title: __('Closing Amount'),
+        key: 'closing_amount',
         align: 'end',
         sortable: true,
       },
     ],
-    max25chars: (v) => v.length <= 20 || 'Input too long!', // TODO : should validate as number
+    max25chars: (v) => String(v ?? '').length <= 20 || 'Input too long!', // TODO : should validate as number
     pagination: {},
   }),
   watch: {},

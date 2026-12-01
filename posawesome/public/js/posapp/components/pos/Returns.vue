@@ -3,7 +3,7 @@
     <v-dialog v-model="invoicesDialog" max-width="800px" min-width="800px">
       <v-card>
         <v-card-title>
-          <span class="headline primary--text">{{
+          <span class="text-h5 text-primary">{{
             __('Select Return Invoice')
           }}</span>
         </v-card-title>
@@ -12,32 +12,32 @@
             <v-text-field
               color="primary"
               :label="frappe._('Invoice ID')"
-              background-color="white"
+              bg-color="white"
               hide-details
               v-model="invoice_name"
-              dense
+              density="compact"
               clearable
               class="mx-4"
             ></v-text-field>
             <v-btn
-              text
+              variant="text"
               class="ml-2"
               color="primary"
-              dark
+              
               @click="search_invoices"
               >{{ __('Search') }}</v-btn
             >
           </v-row>
           <v-row>
             <v-col cols="12" class="pa-1" v-if="dialog_data">
-              <template>
                 <v-data-table
                   :headers="headers"
                   :items="dialog_data"
-                  item-key="name"
+                  item-value="name"
                   class="elevation-1"
-                  :single-select="singleSelect"
+                  select-strategy="single"
                   show-select
+                  return-object
                   v-model="selected"
                 >
                   <template v-slot:item.grand_total="{ item }">
@@ -45,17 +45,16 @@
                     {{ formtCurrency(item.grand_total) }}</template
                   >
                 </v-data-table>
-              </template>
             </v-col>
           </v-row>
         </v-container>
         <v-card-actions class="mt-4">
           <v-spacer></v-spacer>
-          <v-btn color="error mx-2" dark @click="close_dialog">Close</v-btn>
+          <v-btn color="error mx-2"  @click="close_dialog">Close</v-btn>
           <v-btn
             v-if="selected.length"
             color="success"
-            dark
+            
             @click="submit_dialog"
             >{{ __('Select') }}</v-btn
           >
@@ -79,26 +78,26 @@ export default {
     invoice_name: '',
     headers: [
       {
-        text: __('Customer'),
-        value: 'customer',
+        title: __('Customer'),
+        key: 'customer',
         align: 'start',
         sortable: true,
       },
       {
-        text: __('Date'),
+        title: __('Date'),
         align: 'start',
         sortable: true,
-        value: 'posting_date',
+        key: 'posting_date',
       },
       {
-        text: __('Invoice'),
-        value: 'name',
+        title: __('Invoice'),
+        key: 'name',
         align: 'start',
         sortable: true,
       },
       {
-        text: __('Amount'),
-        value: 'grand_total',
+        title: __('Amount'),
+        key: 'grand_total',
         align: 'end',
         sortable: false,
       },

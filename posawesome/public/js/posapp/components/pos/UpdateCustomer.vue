@@ -7,10 +7,10 @@
     >
       <v-card>
         <v-card-title>
-          <span v-if="customer_id" class="headline primary--text">{{
+          <span v-if="customer_id" class="text-h5 text-primary">{{
             __('Update Customer')
           }}</span>
-          <span v-else class="headline primary--text">{{
+          <span v-else class="text-h5 text-primary">{{
             __('Create Customer')
           }}</span>
         </v-card-title>
@@ -19,47 +19,47 @@
             <v-row>
               <v-col cols="12">
                 <v-text-field
-                  dense
+                  density="compact"
                   color="primary"
                   :label="frappe._('Customer Name') + ' *'"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="customer_name"
                 ></v-text-field>
               </v-col>
               <v-col cols="6">
                 <v-text-field
-                  dense
+                  density="compact"
                   color="primary"
                   :label="frappe._('Tax ID')"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="tax_id"
                 ></v-text-field>
               </v-col>
               <v-col cols="6">
                 <v-text-field
-                  dense
+                  density="compact"
                   color="primary"
                   :label="frappe._('Mobile No')"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="mobile_no"
                 ></v-text-field>
               </v-col>
               <v-col cols="6">
                 <v-text-field
-                  dense
+                  density="compact"
                   color="primary"
                   :label="frappe._('Email Id')"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="email_id"
                 ></v-text-field>
               </v-col>
               <v-col cols="6">
                 <v-select
-                  dense
+                  density="compact"
                   label="Gender"
                   :items="genders"
                   v-model="gender"
@@ -67,56 +67,36 @@
               </v-col>
               <v-col cols="6">
                 <v-text-field
-                  dense
+                  density="compact"
                   color="primary"
                   :label="frappe._('Referral Code')"
-                  background-color="white"
+                  bg-color="white"
                   hide-details
                   v-model="referral_code"
                 ></v-text-field>
               </v-col>
               <v-col cols="6">
-                <v-menu
-                  ref="birthday_menu"
-                  v-model="birthday_menu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  dense
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
+                <v-text-field
+                      type="date"
+                      :max="frappe.datetime.now_date()"
                       v-model="birthday"
                       :label="frappe._('Birthday')"
-                      readonly
-                      dense
+                      density="compact"
                       clearable
                       hide-details
-                      v-bind="attrs"
-                      v-on="on"
                       color="primary"
                     ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="birthday"
-                    color="primary"
-                    no-title
-                    scrollable
-                    :max="frappe.datetime.now_date()"
-                    @input="birthday_menu = false"
-                  >
-                  </v-date-picker>
-                </v-menu>
               </v-col>
               <v-col cols="6">
                 <v-autocomplete
                   clearable
-                  dense
+                  density="compact"
                   auto-select-first
                   color="primary"
                   :label="frappe._('Customer Group') + ' *'"
                   v-model="group"
                   :items="groups"
-                  background-color="white"
+                  bg-color="white"
                   :no-data-text="__('Group not found')"
                   hide-details
                   required
@@ -126,13 +106,13 @@
               <v-col cols="6">
                 <v-autocomplete
                   clearable
-                  dense
+                  density="compact"
                   auto-select-first
                   color="primary"
                   :label="frappe._('Territory') + ' *'"
                   v-model="territory"
                   :items="territorys"
-                  background-color="white"
+                  bg-color="white"
                   :no-data-text="__('Territory not found')"
                   hide-details
                   required
@@ -143,7 +123,7 @@
                 <v-text-field
                   v-model="loyalty_program"
                   :label="frappe._('Loyalty Program')"
-                  dense
+                  density="compact"
                   readonly
                   hide-details
                 ></v-text-field>
@@ -152,7 +132,7 @@
                 <v-text-field
                   v-model="loyalty_points"
                   :label="frappe._('Loyalty Points')"
-                  dense
+                  density="compact"
                   readonly
                   hide-details
                 ></v-text-field>
@@ -162,10 +142,10 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="error" dark @click="close_dialog">{{
+          <v-btn color="error"  @click="close_dialog">{{
             __('Close')
           }}</v-btn>
-          <v-btn color="success" dark @click="submit_dialog">{{
+          <v-btn color="success"  @click="submit_dialog">{{
             __('Submit')
           }}</v-btn>
         </v-card-actions>
